@@ -2,10 +2,12 @@ package org.example.csc311_assignment01_gettingstarted;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 public class AppController {
-    @FXML
-    private Label welcomeText;
+    public TextField textField1;
+    public TextField textField2;
+    public Label sumLabel;
 
     // ToDo 01: add two text fields to the GUI so that the user can find the sum
 
@@ -20,6 +22,15 @@ public class AppController {
 
     @FXML
     protected void onCalculateButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+        try {
+            double num1 = Double.parseDouble(textField1.getText());
+            double num2 = Double.parseDouble(textField2.getText());
+            double sum = num1 + num2;
+            sumLabel.setText("The sum is: " + sum);
+        } catch (Exception e) {
+            sumLabel.setText("Enter a numeric value!");
+            textField1.clear();
+            textField2.clear();
+        }
     }
 }
